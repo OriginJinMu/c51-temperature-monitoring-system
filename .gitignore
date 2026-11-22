@@ -1,0 +1,22 @@
+# Keil uVision user GUI & build intermediates
+*.uvgui.*
+*.build_log.htm
+*.obj
+*.lst
+*.m51
+*.lnp
+*.plg
+*.orc
+*.__i
+keil/Listings/
+keil/Objects/*
+!keil/Objects/object.hex
+
+# Proteus backups & temporary files
+*.bak
+*.pdsbak
+Last Loaded *.pdsprj
+
+# OS junk
+.DS_Store
+Thumbs.db
