@@ -1,0 +1,156 @@
+{
+  "name": "温度检测系统_分图",
+  "owner_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "creator_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "created_at": "2026-11-24 14:35:34",
+  "updated_at": "2026-11-24 14:35:34",
+  "modifier_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "content": "基于51单片机的智能闭环温度监测与PWM调速控制系统（模块化分图）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "6b5f8f076891e1cd",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "6b5f8f076891e1cd",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": false,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "6c1659e82755ae87": {
+        "uuid": "6c1659e82755ae87",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "18aceab299429567": {
+        "uuid": "18aceab299429567",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "667cdc68e07f131c": {
+        "uuid": "667cdc68e07f131c",
+        "name": "Schematic1",
+        "board": "6c1659e82755ae87",
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "b1e6ef71b061a4d7": {
+        "uuid": "b1e6ef71b061a4d7",
+        "name": "模块化总图",
+        "board": "18aceab299429567",
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      }
+    },
+    "sheets": {
+      "d9cdcf2f460f2f7b": {
+        "uuid": "d9cdcf2f460f2f7b",
+        "title": "01_电源模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "030173021026653c": {
+        "uuid": "030173021026653c",
+        "title": "02_单片机最小系统",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 2,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "bc2a3d1dddc832bf": {
+        "uuid": "bc2a3d1dddc832bf",
+        "title": "03_温度采集模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 3,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "f7fc04cdf0a749ef": {
+        "uuid": "f7fc04cdf0a749ef",
+        "title": "04_LCD1602显示模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 4,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "a6970241750f9143": {
+        "uuid": "a6970241750f9143",
+        "title": "05_按键输入模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 5,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "450a606927aa1642": {
+        "uuid": "450a606927aa1642",
+        "title": "06_声光报警模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 6,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "fb56cf946f23fa1d": {
+        "uuid": "fb56cf946f23fa1d",
+        "title": "07_风扇调速与加热模块",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 7,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      },
+      "45d2fe28cf93fb9c": {
+        "uuid": "45d2fe28cf93fb9c",
+        "title": "00_模块化分框总图",
+        "schematic_uuid": "b1e6ef71b061a4d7",
+        "zIndex": 1,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      }
+    },
+    "pcbs": {},
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "98277d093e544d1692dc93689f4d66f3"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "温度检测系统",
+  "owner_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "creator_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "created_at": "2026-11-24 14:35:34",
+  "updated_at": "2026-11-24 14:35:34",
+  "modifier_uuid": "98277d093e544d1692dc93689f4d66f3",
+  "content": "基于51单片机的智能闭环温度监测与PWM调速控制系统（升级版）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "6b5f8f076891e1cd",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "6b5f8f076891e1cd",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": false,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "6c1659e82755ae87": {
+        "uuid": "6c1659e82755ae87",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "667cdc68e07f131c": {
+        "uuid": "667cdc68e07f131c",
+        "name": "Schematic1",
+        "board": "6c1659e82755ae87",
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      }
+    },
+    "sheets": {
+      "bc280be6de0f11bf": {
+        "uuid": "bc280be6de0f11bf",
+        "title": "P1",
+        "schematic_uuid": "667cdc68e07f131c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1795700029477",
+        "updateTime": 1795700029477
+      }
+    },
+    "pcbs": {
+      "a69e76ad3d356396": {
+        "uuid": "a69e76ad3d356396",
+        "title": "PCB1",
+        "board": "6c1659e82755ae87",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1795700421332",
+        "updateTime": 1795700421332
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "98277d093e544d1692dc93689f4d66f3"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}
