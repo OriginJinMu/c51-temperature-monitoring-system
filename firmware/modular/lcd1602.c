@@ -1,35 +1,63 @@
 /*==============================================================================
  * 文件名称：lcd1602.c
- * 模块功能：LCD1602 液晶显示驱动模块实现
+ * 模块功能：LCD1602 液晶显示驱动模块（4 位总线抗干扰版，RW 直接接地）
+ * 硬件连接：RS = P2.6，E = P2.7，RW = GND，D4~D7 = P3.2~P3.5（D0~D3 悬空），
+ *           VEE（对比度）经 1.5kΩ 固定电阻接地
+ * 说    明：4 位模式下 1 个字节拆成“高 4 位 + 低 4 位”分两次送出；
+ *           写操作期间短暂关闭中断，防止 Timer0 中断破坏时序。
  *============================================================================*/
 #include "lcd1602.h"
 #include "delay.h"
 
-/* LCD1602 初始化指令表（存入 CODE 区节省内部 RAM） */
-static uchar code lcd_init_cmd[] = {0x38, 0x38, 0x38, 0x0C, 0x06, 0x01};
+/* 把 4 位数据放到 D4~D7 上，并产生一个 E 使能脉冲（LCD 在 E 下降沿读走数据） */
+static void lcd_send_nibble(uchar nib)
+{
+    LCD_D4 = (nib & 0x01) ? 1 : 0;
+    LCD_D5 = (nib & 0x02) ? 1 : 0;
+    LCD_D6 = (nib & 0x04) ? 1 : 0;
+    LCD_D7 = (nib & 0x08) ? 1 : 0;
+    _nop_();
+    _nop_();
+    _nop_();                    /* 建立时间，等待数据线电平稳定 */
+    LCD_E = 1;
+    delay_us(5);                /* 使能脉冲宽度，兼容面包板分布电容 */
+    LCD_E = 0;
+    _nop_();
+    _nop_();
+}
 
 void lcd_write(uchar dat, bit is_data)
 {
+    bit ea_save = EA;
+    EA = 0;                     /* 短暂关中断，防止 100us Timer0 破坏时序与 P2 口冲突 */
     LCD_E  = 0;
     LCD_RS = is_data;
-    LCD_RW = 0;
-    P0     = dat;
-    LCD_E  = 1;
-    delay_us(3);
-    LCD_E  = 0;
-    delay_ms(1);
+    lcd_send_nibble(dat >> 4);  /* 先发送高 4 位 */
+    lcd_send_nibble(dat & 0x0F);/* 再发送低 4 位 */
+    EA = ea_save;
+
+    if (!is_data && (dat == 0x01 || dat == 0x02))
+        delay_ms(3);            /* 清屏/归位指令给足 3ms */
+    else
+        delay_us(80);           /* 普通指令/数据延时 80us */
 }
 
 void lcd_init(void)
 {
-    uchar i;
-    LCD_E = 0;
-    delay_ms(20);
-    for (i = 0; i < sizeof(lcd_init_cmd); i++)
-    {
-        lcd_cmd(lcd_init_cmd[i]);
-        delay_ms(5);
-    }
+    LCD_E  = 0;
+    LCD_RS = 0;
+    delay_ms(80);               /* 上电稳压延时 80ms，适配实物 LCD1602 */
+
+    /* HD44780 4 位模式标准唤醒与切换序列 */
+    lcd_send_nibble(0x03); delay_ms(5);
+    lcd_send_nibble(0x03); delay_ms(2);
+    lcd_send_nibble(0x03); delay_ms(2);
+    lcd_send_nibble(0x02); delay_ms(2);
+
+    lcd_cmd(0x28); delay_ms(2); /* 4 位数据总线、2 行显示、5x8 点阵 */
+    lcd_cmd(0x0C); delay_ms(2); /* 开显示、关光标、不闪烁 */
+    lcd_cmd(0x06); delay_ms(2); /* 写字符后地址指针自动加 1 */
+    lcd_cmd(0x01); delay_ms(5); /* 清屏 */
 }
 
 void lcd_pos(uchar row, uchar col)
