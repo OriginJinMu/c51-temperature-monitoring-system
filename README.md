@@ -82,7 +82,7 @@ c51-temperature-monitoring-system/
 │   ├── photos/                        # 纯硬件实物与调试照片（已过滤含人像照片）
 │   ├── proteus-schematic-v2.png       # Proteus 8 最新闭环仿真原理图高清大图
 │   ├── gemini-neon-avatar.jpg         # 共同创作者 Gemini 4 Neon 头像
-│   └── gemini-hydragon-avatar.svg     # 协同创作者 Gemini 4 Hydragon 头像
+│   └── gemini-hydragon-avatar.jpg     # 协同创作者 Gemini 4 Hydragon 头像
 ├── docs/
 │   ├── datasheets/                    # DS18B20、L298N、LCD1602、51最小系统 PDF 手册
 │   ├── lcd1602-ref/                   # 1602 液晶参考驱动与字符编码手册
@@ -115,4 +115,4 @@ c51-temperature-monitoring-system/
 | :---: | :--- | :--- | :--- |
 | <img src="https://github.com/OriginJinMu.png" width="56" height="56" alt="OriginJinMu" /> | **创作者 (Author)** | **OriginJinMu** | [@OriginJinMu](https://github.com/OriginJinMu) |
 | <img src="./assets/gemini-neon-avatar.jpg" width="56" height="56" alt="Gemini 4 Neon" /> | **共同创作者 (Co-author)** | **Gemini 4 Neon** | `antigravity@google.com` |
-| <img src="./assets/gemini-hydragon-avatar.svg" width="56" height="56" alt="Gemini 4 Hydragon" /> | **协同创作者 (Collaborating Co-author)** | **Gemini 4 Hydragon** | `antigravity@google.com` |
+| <img src="./assets/gemini-hydragon-avatar.jpg" width="56" height="56" alt="Gemini 4 Hydragon" /> | **协同创作者 (Collaborating Co-author)** | **Gemini 4 Hydragon** | `antigravity@google.com` |
