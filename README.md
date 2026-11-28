@@ -1,76 +1,76 @@
-# 基于 51 单片机的温度检测与超限报警系统
+# 基于 51 单片机的智能闭环温度监测与 PWM 调速控制系统
 
-![Proteus 仿真电路原理图](./assets/schematic.png)
+![Proteus 8 闭环温控仿真总图](./assets/proteus-schematic-v2.png)
 
 ## 项目简介
 
-本项目基于经典 **8051 架构单片机（AT89C51 / STC89C52，晶振 11.0592MHz）**，结合 **DS18B20 单总线数字温度传感器**、**LCD1602 (LM016L) 液晶屏**、**有源蜂鸣器与 LED 声光报警电路** 以及 **3 路非阻塞独立按键**，实现高精度实时测温、可调超限声光报警与一键静音控制。仓库包含完整的 **Keil C51 源码与工程**、**可直接仿真的 HEX 固件** 以及 **Proteus 仿真工程文件**。
+本项目是一套围绕 **STC89C52RC / AT89C51（11.0592 MHz）** 打造的**智能闭环温度监测与 PWM 风冷调速控制系统**，历经 **`v1.0` 基础报警版 → `v1.5/v1.8` 模块化闭环扩展版 → `v2.0` 4 位 LCD 极简稳固工程版** 的完整迭代（详见 [CHANGELOG.md](./CHANGELOG.md)）。
+
+系统集成了 **DS18B20 单总线数字测温（Dallas CRC-8 校验 + 5 点滑动中位值平均滤波）**、**4 位精简总线 LCD1602 三页无闪烁菜单**、**4 路独立按键（短按/长按/连发）**、**四色温区 LED 与分级蜂鸣器报警**，以及由**独立电源模块供电共地的 L298N 双全桥直流风扇 100 Hz/100 级软件 PWM 调速**。仓库包含 **Keil C51 完整工程与 HEX 固件**、**Proteus 8 仿真**、**嘉立创 EDA 专业版全套原理图/双层 PCB/3D 工程**、**硬件实物照片** 及 **公开脱敏完整技术报告（PDF / DOCX）**。
 
 ---
 
-## 核心特性
+## 版本演进与对比（v1.0 → v2.0）
 
-* **0.1℃ 高精度测温与负温补码处理**：基于 DS18B20 12 位分辨率原始 16 位补码数据（`1/16 ℃`），通过定点四舍五入运算换算为 `0.1℃` 精度显示，兼容 `-55.0℃ ~ +125.0℃` 正负温度显示。
-* **传感器断线容错保护**：每次采集均校验 DS18B20 总线应答脉冲；若未检测到器件或通信异常，第 1 行提示 `No sensor!`，并立即安全关闭 LED 与蜂鸣器报警。
-* **800ms 测温等待期间非阻塞按键扫描**：温度转换等待周期（`80 × 10ms = 800ms`，完全覆盖 12 位转换最大耗时 `750ms`）内每 `10ms` 轮询一次按键，并通过静态状态锁 `key_locked` 防止长按连发且不阻塞主测温流程。
-* **可调上限与独立静音（MUTE）**：报警阈值支持 `0℃ ~ 125℃` 步进调节（上电默认 `30℃`）；按下静音键后第 2 行显示 `MUTE` 仅关闭蜂鸣器发声，温度超限时 LED 指示灯仍保持常亮提醒。
-* **无闪烁局部刷新**：LCD1602 第 1 行显示 `Temp: XX.X°C`，第 2 行显示 `Max:XX°C` 及 `MUTE` 状态，仅以固定坐标空格覆写，避免整屏清屏引起的闪烁。
+| 版本标签 | 定位说明 | LCD1602 接口 | 电机驱动与控温策略 | 源码/图纸位置 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`v1.0-basic`** | 初始基础报警版 | 8 位总线（`P0` 需上拉排阻） | 无电机调速，仅超温红灯 + 蜂鸣器 | [`history/v1.0-basic/`](./history/v1.0-basic/) |
+| **`v1.5-legacy-proteus`** | 早期扩展仿真过渡 | 8 位总线（旧版 Proteus 草图） | 早期闭环接口扩展验证 | [`history/v1.5-proteus-legacy/`](./history/v1.5-proteus-legacy/) |
+| **`v1.8-modular-firmware`** | 模块化闭环扩展版 | 8 位总线（`P0` + `RW=P2.5`） | 新增 L298N PWM（`P2.0`）、三级控温、滞回、三页 UI | [`firmware/modular/`](./firmware/modular/) & [`simulation/proteus/`](./simulation/proteus/) |
+| **`v2.0-hardware-and-firmware`** | **最终极简稳固工程版** | **4 位精简总线（`P3.2~P3.5`，`RW=GND`，`1.5kΩ` 固定偏置）** | **释放 `P2.5` 作 L298N `ENA`，独立电源模块共地抗浪涌** | [`firmware/complete/`](./firmware/complete/) & [`hardware/`](./hardware/) |
 
 ---
 
-## 硬件引脚分配
+## 最终版（v2.0）硬件引脚分配
 
-| 模块 / 器件 | 单片机引脚 | 外围电路说明 | 功能描述 |
+| 模块 / 器件 | 单片机引脚 | 外围电路与工程优化说明 | 功能描述 |
 | :--- | :--- | :--- | :--- |
-| **LCD1602 数据口 D0~D7** | `P0.0 ~ P0.7` | 外接 `RP1 (RESPACK-8)` 排阻上拉至 `+5V` | 8 位并行数据总线（对应原理图 `LCD1 LM016L`） |
-| **LCD1602 控制线** | `P2.6` / `P2.5` / `P2.7` | `RS = P2.6`、`RW = P2.5`、`E = P2.7` | 寄存器选择、读写选择与使能锁存 |
-| **DS18B20 温度传感器** | `P3.7` | `DQ` 经 `R3 (4.7kΩ)` 上拉至 `+5V` | 单总线通信接口（对应原理图 `U2 DS18B20`） |
-| **蜂鸣器报警输出** | `P1.0` | 经 `R4 (1kΩ)` 驱动 PNP 三极管 `Q1` | 低电平有效（`0` 发声，`1` 静音） |
-| **报警指示 LED** | `P1.4` | 串联 `R5 (330Ω)` 接 `+5V` | 低电平有效（`0` 点亮，`1` 熄灭） |
-| **静音切换按键** | `P1.1` | 低电平有效，按下接地 | 切换蜂鸣器静音状态（`MUTE`） |
-| **上限 +1℃ 按键** | `P1.2` | 低电平有效，按下接地 | 报警温度上限 `+1℃`（上限 `125℃`） |
-| **上限 -1℃ 按键** | `P1.3` | 低电平有效，按下接地 | 报警温度上限 `-1℃`（下限 `0℃`） |
-| **时钟与复位电路** | `XTAL1/2`、`RST` | `X1 = 11.0592MHz` + `C1/C2 = 33pF`；复位 `C3 = 10uF`、`R1 = 200Ω`、`R2 = 10kΩ` | 系统主时钟与上电/按键手动复位 |
+| **LCD1602 数据口 D4~D7** | `P3.2 ~ P3.5` | 4 位半字节总线，利用 P3 内置弱上拉，**省去 P0 上拉排阻** | 16×2 字符三页状态显示（`D0~D3` 悬空） |
+| **LCD1602 控制与偏置** | `RS=P2.6`、`E=P2.7` | `RW` 直接接 `GND`；对比度 `V0` 经 `1.5 kΩ` 固定电阻接地 | 消除电位器虚接与飞线读写冲突 |
+| **DS18B20 温度传感器** | `P3.7` | `DQ` 经 `4.7 kΩ` 上拉至 `+5 V`，外部独立供电 | 1-Wire 单总线采集（`-55 ℃ ~ +125 ℃`） |
+| **L298N 直流风扇驱动** | `ENA=P2.5`、`IN1=P2.1`、`IN2=P2.2` | **L298N `VS` 接入独立电源模块**并与单片机共地 | 100 Hz / 100 级软件 PWM 无级调速 |
+| **低温加热指示执行输出** | `P2.3` | 接黄色 LED `D4`（低电平有效） | 温度低于下限 `Lo` 时触发加热指示 |
+| **四色温区 LED 指示** | `P1.4` / `P1.5` / `P1.6` | 经 `330 Ω` 限流接 `+5 V`（低电平点亮） | `D1` 红（高温）/ `D2` 绿（正常）/ `D3` 蓝（低温） |
+| **有源蜂鸣器报警** | `P1.0` | 经 `1 kΩ` 电阻驱动 PNP 三极管 `Q1 (SS8550)` | 高温急促双响、低温缓慢单响 |
+| **4 路独立轻触按键** | `P1.1` / `P1.2` / `P1.3` / `P1.7` | 低电平有效，支持短按、长按与连发 | `K1` 静音/切项、`K2` 加、`K3` 减、`K4` 切页/AUTO-MANU |
+| **时钟与复位电路** | `XTAL1/2`、`RST` | `11.0592 MHz` + `30/33 pF`；`10 μF` + `10 kΩ` | `Timer0` 100 μs 定时基准（误差 `-0.17%`） |
 
 ---
 
-## 软件模块与编译信息
+## 核心特性与算法（v2.0 固件 `object.c`，1053 行）
 
-主程序位于 [`keil/object.c`](./keil/object.c)（493 行模块化注释源码），包含以下 5 个功能模块：
-
-1. **延时模块**（`delay_ms` / `delay_us`）：针对 `11.0592MHz`、12T 51 单片机校准的毫秒与微秒级时序延时。
-2. **LCD1602 液晶驱动模块**（`lcd_write` / `lcd_init` / `lcd_pos` / `lcd_str` / `lcd_num`）：8 位并行初始化及字符/整数格式化输出。
-3. **DS18B20 单总线驱动模块**（`ds_reset` / `ds_write` / `ds_read` / `ds_start` / `ds_read_raw` / `ds_raw_to_temp10`）：严格单总线复位、跳过 ROM (`0xCC`)、温度转换 (`0x44`)、读取暂存器 (`0xBE`) 及补码换算。
-4. **界面显示与报警控制模块**（`show_temp` / `show_no_sensor` / `show_limit` / `check_alarm`）：局部刷新温度与阈值，严格按照 `sensor_ok && temp10 > limit * 10` 执行声光报警控制。
-5. **非阻塞按键扫描模块**（`scan_keys`）：消抖识别合法单键值并忽略无效多键组合。
-
-> **Keil C51 编译结果**：基于 Keil μVision V5.38.0.0（C51 V9.60.7.0）编译通过，**0 Error(s), 0 Warning(s)**，资源占用：`data = 20.5`，`xdata = 0`，`code = 1661` 字节（已随仓提供 [`keil/Objects/object.hex`](./keil/Objects/object.hex)）。
-
----
-
-## 运行与仿真指南
-
-### 1. Proteus 仿真运行
-1. 使用 Proteus 打开 [`proteus/温度检测系统.pdsprj`](./proteus/温度检测系统.pdsprj)。
-2. 双击主控芯片 `U1 (AT89C51)`，在 **Program File** 中选择本仓库的 [`keil/Objects/object.hex`](./keil/Objects/object.hex)，确认 **Clock Frequency** 为 `11.0592MHz`。
-3. 点击左下角运行按钮启动仿真：
-   * 点击 `U2 (DS18B20)` 上的红/蓝温度调节箭头可模拟环境升温与降温；
-   * 温度高于默认上限 `30.0℃` 时，LED 点亮且蜂鸣器报警；可通过左侧 3 个独立按键调节上限或切换静音。
-
-### 2. Keil C51 二次开发
-* 使用 Keil μVision 打开 [`keil/object.uvproj`](./keil/object.uvproj) 即可修改与重新编译固件。
-* 为便于 GitHub 网页端无乱码阅读，[`keil/object.c`](./keil/object.c) 已统一转换为 **UTF-8** 编码；在 Keil μVision 编辑器中打开时，建议在 `Edit → Configuration → Editor → Encoding` 中选择 `Encode in UTF-8 without signature`。
+* **三层非阻塞调度架构**：`Timer0` 100 μs 自动重载中断负责 100 Hz/100 级 PWM 波形与 10 ms 时基节拍；主循环 10 ms 轮询按键与刷新，800 ms 测温转换期完全不阻塞 UI 响应。
+* **高可靠性单总线采集**：上电先执行 780 ms 预转换屏蔽 `85.0 ℃` 上电默认值；读写位时序采用临界区关中断保护；完整读取 9 字节暂存器并执行 **Dallas CRC-8** 校验；经 **5 点滑动中位值平均滤波** 与 `0.1 ℃` 定点整数运算输出。
+* **双向滞回闭环控温**：
+  * **AUTO 自动模式**：内置 **Lv1（30%+7%/℃）**、**Lv2（40%+10%/℃）**、**Lv3（55%+15%/℃，含 2 ℃ 预冷）** 三级比例调速，配合 `0.5 ℃` 滞回带宽防止临界点频繁启停；
+  * **MANU 手动模式**：支持 `0% / 25% / 50% / 75% / 100%` 五档强制占空比测试。
+* **三页无闪烁交互菜单**：
+  * `Page 0`（主监控页）：实时温度、趋势符号（`^`/`v`/`-`）、当前 PWM%、报警/静音状态、上下限阈值与 `AUTO/MANU` 模式；
+  * `Page 1`（参数设置页）：在线调节 `Hi`、`Lo`、`Lv` 及控制模式/手动占空比；
+  * `Page 2`（极值与诊断页）：历史最高/最低温度记录（`Hi`/`Lo`）与累计 `CRC` 校验失败计数。
 
 ---
 
-## 完整源码长图预览
+## 工程预览（原理图 / 双层 PCB / 3D 装配 / 实物样机）
 
-<details>
-<summary>点击展开完整源码长图预览（assets/code-overview.png）</summary>
+### 1. 嘉立创 EDA 专业版原理图与双层 PCB 3D 渲染
+| 单页总原理图（v2.0） | 模块化七分框总图 | 双层 PCB 3D 渲染图 |
+| :---: | :---: | :---: |
+| ![EDA总图](./hardware/lceda-total/SCH_Schematic1_1-P1_2026-11-27.png) | ![EDA分框图](./hardware/lceda-modular/SCH_模块化总图_1-00_模块化分框总图_2026-11-27.png) | ![3D PCB](./hardware/lceda-total/3D_PCB1_2026-11-27.png) |
 
-![完整源码长图](./assets/code-overview.png)
+### 2. 实物搭建与测试样机（STC89C52RC + 洞洞板 + L298N 独立电源模块）
+| 整机实物全景（含独立电源与 L298N） | 通电联调实景 | CH340 冷启动烧录 | LCD1602 引脚焊接特写 |
+| :---: | :---: | :---: | :---: |
+| ![成品全景](./assets/photos/eca403e2062114439227901d659af089.jpg) | ![通电联调](./assets/photos/bbf8899c5a8f87e2c86e86b121ee02fb.jpg) | ![CH340烧录](./assets/photos/db0064a9241383992e9cb2dcc04704a0.jpg) | ![LCD焊接](./assets/photos/f15311a53425c7e5201d4b64c9c6c12d.jpg) |
 
-</details>
+---
+
+## 技术报告与参考资料
+
+* **完整技术报告（公开脱敏版）**：
+  * PDF 在线阅读：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf)
+  * Word 源文件：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx)
+* **器件数据手册与 BOM**：[`docs/datasheets/`](./docs/datasheets/)、[`docs/lcd1602-ref/`](./docs/lcd1602-ref/)、[`docs/BOM_器材表.xlsx`](./docs/BOM_器材表.xlsx)
 
 ---
 
@@ -79,28 +79,40 @@
 ```text
 c51-temperature-monitoring-system/
 ├── assets/
-│   ├── schematic.png         # Proteus 电路原理图高清截图
-│   ├── code-overview.png     # 完整源码长图预览
-│   └── gemini-neon-avatar.jpg # 共同创作者 Gemini-Neon 头像
-├── keil/
-│   ├── Objects/
-│   │   └── object.hex        # 已编译生成的 51 单片机烧录/仿真固件
-│   ├── STARTUP.A51           # 8051 启动汇编文件
-│   ├── object.c              # 主程序源码（493 行 UTF-8）
-│   ├── object.uvopt          # Keil 工程选项配置
-│   └── object.uvproj         # Keil μVision 工程文件
-├── proteus/
-│   └── 温度检测系统.pdsprj   # Proteus 仿真工程文件
-├── .gitignore
-├── LICENSE                   # MIT License
+│   ├── photos/                        # 纯硬件实物与调试照片（已过滤含人像照片）
+│   ├── proteus-schematic-v2.png       # Proteus 8 最新闭环仿真原理图高清大图
+│   ├── gemini-neon-avatar.jpg         # 共同创作者 Gemini 4 Neon 头像
+│   └── gemini-hydragon-avatar.svg     # 协同创作者 Gemini 4 Hydragon 头像
+├── docs/
+│   ├── datasheets/                    # DS18B20、L298N、LCD1602、51最小系统 PDF 手册
+│   ├── lcd1602-ref/                   # 1602 液晶参考驱动与字符编码手册
+│   ├── report/                        # 公开脱敏完整版技术报告（.docx + .pdf）
+│   └── BOM_器材表.xlsx                # 工程元器件 BOM 清单
+├── firmware/
+│   ├── complete/                      # v2.0 最终 4 位 LCD 稳固版（object.c + Keil 工程 + object.hex）
+│   └── modular/                       # v1.8 16 文件分模块版源码
+├── hardware/
+│   ├── lceda-total/                   # 嘉立创 EDA 专业版总图、双层 PCB、PDF 与 3D 图
+│   └── lceda-modular/                 # 嘉立创 EDA 专业版七模块分图（含 PNG/SVG）
+├── history/
+│   ├── v1.0-basic/                    # 原始基础报警版归档（commit d4a0d79）
+│   └── v1.5-proteus-legacy/           # 过渡阶段 Proteus 旧版仿真草图
+├── simulation/
+│   └── proteus/                       # 最新 Proteus 8 闭环调速仿真工程
+├── private/                           # 私有归档子模块（仅授权账号通过 --recurse-submodules 访问）
+├── CHANGELOG.md
+├── LICENSE
 └── README.md
 ```
 
+> **私有子模块拉取提示（仅限仓库所有者）**：`git clone --recurse-submodules https://github.com/OriginJinMu/c51-temperature-monitoring-system.git`
+
 ---
 
-## 作者与共同创作者 (Authors & Contributors)
+## 作者与创作者信息 (Authors & Contributors)
 
 | 头像 | 角色 | 名称 | 主页 / 联系 |
 | :---: | :--- | :--- | :--- |
-| <img src="https://github.com/OriginJinMu.png" width="56" height="56" alt="OriginJinMu" /> | **作者 (Author)** | **OriginJinMu** | [@OriginJinMu](https://github.com/OriginJinMu) |
-| <img src="./assets/gemini-neon-avatar.jpg" width="56" height="56" alt="Gemini-Neon Avatar" /> | **共同创作者 (Co-author)** | **Gemini-Neon** | `antigravity@google.com` |
+| <img src="https://github.com/OriginJinMu.png" width="56" height="56" alt="OriginJinMu" /> | **创作者 (Author)** | **OriginJinMu** | [@OriginJinMu](https://github.com/OriginJinMu) |
+| <img src="./assets/gemini-neon-avatar.jpg" width="56" height="56" alt="Gemini 4 Neon" /> | **共同创作者 (Co-author)** | **Gemini 4 Neon** | `antigravity@google.com` |
+| <img src="./assets/gemini-hydragon-avatar.svg" width="56" height="56" alt="Gemini 4 Hydragon" /> | **协同创作者 (Collaborating Co-author)** | **Gemini 4 Hydragon** | `antigravity@google.com` |

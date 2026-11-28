@@ -8,14 +8,19 @@
 *.plg
 *.orc
 *.__i
-keil/Listings/
-keil/Objects/*
-!keil/Objects/object.hex
+Listings/
+firmware/**/Objects/*
+!firmware/**/Objects/object.hex
+history/**/Objects/*
+!history/**/Objects/object.hex
 
 # Proteus backups & temporary files
 *.bak
 *.pdsbak
 Last Loaded *.pdsprj
+
+# Tools logs
+stcisp_log/
 
 # OS junk
 .DS_Store

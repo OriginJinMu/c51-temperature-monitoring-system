@@ -1,0 +1,41 @@
+# 版本演进记录 (Changelog)
+
+本项目完整记录了从基础温度报警器（`v1.0`）经历功能扩展（`v1.5` ~ `v1.8`）再到极简高稳硬件重构与工程制图定型（`v2.0`）的全流程演进。
+
+---
+
+## `[v2.0-final]` - 2026-11-28
+### 新增与归档
+- 新增完整公开脱敏技术报告：[`docs/report/`](./docs/report/)（`.docx` + `.pdf`，GB/T 7713 排版规范，含 39 幅图、17 张三线表、17 篇参考文献与 1053 行源码附录）。
+- 完善 `README.md` 与 `CHANGELOG.md`，补充硬件演进对照表、嘉立创 EDA 原理图/双层 PCB/3D 预览及实物图集。
+- 通过中性路径 [`private/`](./.gitmodules) 挂载私有归档子模块（包含完整 Word 演进时间链、双口径报告及私有资料）。
+
+---
+
+## `[v2.0-hardware-and-firmware]` - 2026-11-27
+### 硬件工程与极简抗干扰重构（4 位 LCD 精简稳固版）
+- **LCD1602 四位总线重构**：数据线由 `P0.0~P0.7`（8 位）重构为 **`P3.2~P3.5`（4 位，D4~D7）**，`RW` 直接接地，`V0` 经 `1.5 kΩ` 固定电阻接地，彻底省去 `P0` 外接排阻与电位器接触不良隐患。
+- **L298N 独立电源隔离供电**：`L298N` 驱动芯片功率端 `VS` 接入独立电源模块（电池盒）并与单片机共地，避免直流散热风扇启停浪涌拉低主控 5V 母线；释放 `P2.5` 作为 `ENA` PWM 调速输入。
+- **嘉立创 EDA 专业版全套工程**：新增单页总原理图 + 3D/双层 PCB（[`hardware/lceda-total/`](./hardware/lceda-total/)）及 7 模块分框原理图（[`hardware/lceda-modular/`](./hardware/lceda-modular/)）。
+- **最终版 C51 固件 (`firmware/complete/object.c`)**：1053 行高内聚固件，Keil C51 编译 **0 Error / 0 Warning**（`data=60.5`, `code=3352` 字节），集成上电 780 ms 预转换屏蔽 `85.0℃` 假象、临界区关中断单总线时序、Dallas CRC-8 校验、5 点滑动中位值平均滤波、100 Hz/100 级软件 PWM 与 0.5 ℃ 滞回防抖。
+
+---
+
+## `[v1.8-modular-firmware]` - 2026-11-26
+### 模块化功能扩展版
+- 新增 16 文件分模块 C51 源码（[`firmware/modular/`](./firmware/modular/)：`config.h`, `main.c`, `ds18b20.c/h`, `lcd1602.c/h`, `timer_pwm.c/h`, `control.c/h`, `key.c/h`, `ui.c/h`, `delay.c/h`）。
+- 新增最新 Proteus 8 闭环调速仿真工程（[`simulation/proteus/温度检测系统.pdsprj`](./simulation/proteus/温度检测系统.pdsprj)）及高清原理图（[`assets/proteus-schematic-v2.png`](./assets/proteus-schematic-v2.png)）。
+- 同步留存增强复杂度 UART 中间版本源码 [`firmware/complete/object_utf8.c`](./firmware/complete/object_utf8.c)（Timer1 9600bps 串口上报 + 8 位 LCD + `P2.0` ENA）。
+
+---
+
+## `[v1.5-legacy-proteus]` - 2026-11-24
+### 过渡扩展与参考资料归档
+- 归档初期扩展版 Proteus 仿真草图 [`history/v1.5-proteus-legacy/温度检测系统（旧图）.pdsprj`](./history/v1.5-proteus-legacy/温度检测系统（旧图）.pdsprj)。
+- 整理芯片数据手册与接口文档（[`docs/datasheets/`](./docs/datasheets/)、[`docs/lcd1602-ref/`](./docs/lcd1602-ref/)）及 BOM 器材表（[`docs/BOM_器材表.xlsx`](./docs/BOM_器材表.xlsx)）。
+
+---
+
+## `[v1.0-basic]` - 2026-11-22
+### 初始基础版本
+- 基于 AT89C51 + DS18B20 + 8 位 LCD1602（`P0`）+ 3 按键 + 单路红灯与有源蜂鸣器，实现基础测温与超限报警功能（已完整归档至 [`history/v1.0-basic/`](./history/v1.0-basic/)）。
