@@ -4,24 +4,27 @@
 
 ## 项目简介
 
-本项目是一套围绕 **STC89C52RC / AT89C51（11.0592 MHz）** 打造的**智能闭环温度监测与 PWM 风冷调速控制系统**，历经 **`v1.0` 基础报警版 → `v1.5/v1.8` 模块化闭环扩展版 → `v2.0` 4 位 LCD 极简稳固工程版** 的完整迭代（详见 [CHANGELOG.md](./CHANGELOG.md)）。
+本项目是一套围绕 **STC89C52RC / AT89C51（11.0592 MHz）** 打造的**智能闭环温度监测与 PWM 风冷调速控制系统**，历经 **`v1.0` 基础报警版 → `v1.5/v1.8` 模块化闭环扩展版 → `v2.0` 4 位 LCD 极简稳固工程版 → `v2.1` 分模块对齐与教程版 → `v2.2` 嘉立创 EDA 修订与元器件实物建档版** 的完整迭代（详见 [CHANGELOG.md](./CHANGELOG.md)）。
 
-系统集成了 **DS18B20 单总线数字测温（Dallas CRC-8 校验 + 5 点滑动中位值平均滤波）**、**4 位精简总线 LCD1602 三页无闪烁菜单**、**4 路独立按键（短按/长按/连发）**、**四色温区 LED 与分级蜂鸣器报警**，以及由**独立电源模块供电共地的 L298N 双全桥直流风扇 100 Hz/100 级软件 PWM 调速**。仓库包含 **Keil C51 完整工程与 HEX 固件**、**Proteus 8 仿真**、**嘉立创 EDA 专业版全套原理图/双层 PCB/3D 工程**、**硬件实物照片** 及 **公开脱敏完整技术报告（PDF / DOCX）**。
-
----
-
-## 版本演进与对比（v1.0 → v2.0）
-
-| 版本标签 | 定位说明 | LCD1602 接口 | 电机驱动与控温策略 | 源码/图纸位置 |
-| :--- | :--- | :--- | :--- | :--- |
-| **`v1.0-basic`** | 初始基础报警版 | 8 位总线（`P0` 需上拉排阻） | 无电机调速，仅超温红灯 + 蜂鸣器 | [`history/v1.0-basic/`](./history/v1.0-basic/) |
-| **`v1.5-legacy-proteus`** | 早期扩展仿真过渡 | 8 位总线（旧版 Proteus 草图） | 早期闭环接口扩展验证 | [`history/v1.5-proteus-legacy/`](./history/v1.5-proteus-legacy/) |
-| **`v1.8-modular-firmware`** | 模块化闭环扩展版 | 8 位总线（`P0` + `RW=P2.5`） | 新增 L298N PWM（`P2.0`）、三级控温、滞回、三页 UI | [`firmware/modular/`](./firmware/modular/) & [`simulation/proteus/`](./simulation/proteus/) |
-| **`v2.0-hardware-and-firmware`** | **最终极简稳固工程版** | **4 位精简总线（`P3.2~P3.5`，`RW=GND`，`1.5kΩ` 固定偏置）** | **释放 `P2.5` 作 L298N `ENA`，独立电源模块共地抗浪涌** | [`firmware/complete/`](./firmware/complete/) & [`hardware/`](./hardware/) |
+系统集成了 **DS18B20 单总线数字测温（Dallas CRC-8 校验 + 5 点滑动中位值平均滤波）**、**4 位精简总线 LCD1602 三页无闪烁菜单**、**4 路独立按键（短按/长按/连发）**、**四色温区 LED 与分级蜂鸣器报警**，以及由**独立电源模块供电共地的 L298N 双全桥直流风扇 100 Hz/100 级软件 PWM 调速**。所有里程碑版本均已打包发布至 **[GitHub Releases（发行成果）](https://github.com/OriginJinMu/c51-temperature-monitoring-system/releases)**，可直接下载整包源码、HEX 固件、EDA 工程与教学文档。
 
 ---
 
-## 最终版（v2.0）硬件引脚分配
+## 版本演进与对比（v1.0 → v2.2）
+
+| 版本标签 | 时间 | 定位说明 | LCD1602 接口 | 电机驱动与新增成果 | 源码/图纸位置 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`v1.0-basic`** | 2026-11-22 | 初始基础报警版 | 8 位总线（`P0` 需上拉排阻） | 无电机调速，仅超温红灯 + 蜂鸣器 | [`history/v1.0-basic/`](./history/v1.0-basic/) |
+| **`v1.5-legacy-proteus`** | 2026-11-24 | 早期扩展仿真过渡 | 8 位总线（旧版 Proteus 草图） | 早期闭环接口扩展验证 + 芯片手册/BOM | [`history/v1.5-proteus-legacy/`](./history/v1.5-proteus-legacy/) |
+| **`v1.8-modular-firmware`** | 2026-11-26 | 模块化闭环扩展版 | 8 位总线（`P0` + `RW=P2.5`） | 新增 L298N PWM（`P2.0`）、三级控温、滞回、三页 UI | [`history/v1.8-modular-8bit/`](./history/v1.8-modular-8bit/) & [`simulation/proteus/`](./simulation/proteus/) |
+| **`v2.0-hardware-and-firmware`** | 2026-11-27 | 极简稳固工程定型 | **4 位总线（`P3.2~P3.5`，`RW=GND`）** | 释放 `P2.5` 作 L298N `ENA`，独立电源共地 + 嘉立创 EDA | [`firmware/complete/`](./firmware/complete/) & [`hardware/`](./hardware/) |
+| **`v2.0-final`** | 2026-11-28 | 公开脱敏技术报告 | 同 `v2.0` | 新增 GB/T 7713 公开脱敏完整技术报告（PDF/DOCX） | [`docs/report/`](./docs/report/) |
+| **`v2.1-modular-4bit-and-tutorials`** | 2026-11-28 | 分块代码同步与教程 | **4 位总线（全模块同步 v2.0）** | 16 文件分块源码升级至 4 位 LCD + 两份逐模块教学讲义 | [`firmware/modular/`](./firmware/modular/) & [`docs/tutorials/`](./docs/tutorials/) |
+| **`v2.2-eda-and-components-update`** | **2026-11-30** | **当前最新版** | 同 `v2.0 / v2.1` | 嘉立创 EDA 总图/分图修订 + 7 组实物模块特写照片建档 | [`hardware/`](./hardware/) & [`assets/components/`](./assets/components/) |
+
+---
+
+## 最终版（v2.0 ~ v2.2）硬件引脚分配
 
 | 模块 / 器件 | 单片机引脚 | 外围电路与工程优化说明 | 功能描述 |
 | :--- | :--- | :--- | :--- |
@@ -37,7 +40,7 @@
 
 ---
 
-## 核心特性与算法（v2.0 固件 `object.c`，1053 行）
+## 核心特性与算法（v2.0 ~ v2.2）
 
 * **三层非阻塞调度架构**：`Timer0` 100 μs 自动重载中断负责 100 Hz/100 级 PWM 波形与 10 ms 时基节拍；主循环 10 ms 轮询按键与刷新，800 ms 测温转换期完全不阻塞 UI 响应。
 * **高可靠性单总线采集**：上电先执行 780 ms 预转换屏蔽 `85.0 ℃` 上电默认值；读写位时序采用临界区关中断保护；完整读取 9 字节暂存器并执行 **Dallas CRC-8** 校验；经 **5 点滑动中位值平均滤波** 与 `0.1 ℃` 定点整数运算输出。
@@ -51,10 +54,10 @@
 
 ---
 
-## 工程预览（原理图 / 双层 PCB / 3D 装配 / 实物样机）
+## 工程预览（原理图 / 双层 PCB / 3D 装配 / 实物样机与核心模块）
 
 ### 1. 嘉立创 EDA 专业版原理图与双层 PCB 3D 渲染
-| 单页总原理图（v2.0） | 模块化七分框总图 | 双层 PCB 3D 渲染图 |
+| 单页总原理图（v2.0/v2.2） | 模块化七分框总图 | 双层 PCB 3D 渲染图 |
 | :---: | :---: | :---: |
 | ![EDA总图](./hardware/lceda-total/SCH_Schematic1_1-P1_2026-11-27.png) | ![EDA分框图](./hardware/lceda-modular/SCH_模块化总图_1-00_模块化分框总图_2026-11-27.png) | ![3D PCB](./hardware/lceda-total/3D_PCB1_2026-11-27.png) |
 
@@ -63,13 +66,22 @@
 | :---: | :---: | :---: | :---: |
 | ![成品全景](./assets/photos/eca403e2062114439227901d659af089.jpg) | ![通电联调](./assets/photos/bbf8899c5a8f87e2c86e86b121ee02fb.jpg) | ![CH340烧录](./assets/photos/db0064a9241383992e9cb2dcc04704a0.jpg) | ![LCD焊接](./assets/photos/f15311a53425c7e5201d4b64c9c6c12d.jpg) |
 
+### 3. 核心硬件模块实拍图集（[`assets/components/`](./assets/components/)）
+| 51 单片机最小系统 | DS18B20 温度传感器 | L298N 驱动模块 | 直流散热马达 |
+| :---: | :---: | :---: | :---: |
+| ![最小系统](./assets/components/最小系统.jpg) | ![DS18B20](./assets/components/温度检测传感器.jpg) | ![L298N](./assets/components/电动机驱动模块.jpg) | ![马达](./assets/components/马达.jpg) |
+
 ---
 
-## 技术报告与参考资料
+## 技术报告、教学讲义与发行成果下载
 
+* **发行成果一键下载**：前往 **[GitHub Releases 页面](https://github.com/OriginJinMu/c51-temperature-monitoring-system/releases)** 可按历史版本（`v1.0-basic` → `v2.2-eda-and-components-update`）直接下载完整压缩包与 HEX 固件。
 * **完整技术报告（公开脱敏版）**：
   * PDF 在线阅读：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf)
   * Word 源文件：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx)
+* **分步教学讲义（v2.1 新增）**：
+  * [`docs/tutorials/温度检测系统_代码逐模块讲解（初学者版）.docx`](./docs/tutorials/温度检测系统_代码逐模块讲解（初学者版）.docx)
+  * [`docs/tutorials/温度检测系统_元器件与接口时序讲解.docx`](./docs/tutorials/温度检测系统_元器件与接口时序讲解.docx)
 * **器件数据手册与 BOM**：[`docs/datasheets/`](./docs/datasheets/)、[`docs/lcd1602-ref/`](./docs/lcd1602-ref/)、[`docs/BOM_器材表.xlsx`](./docs/BOM_器材表.xlsx)
 
 ---
@@ -79,7 +91,8 @@
 ```text
 c51-temperature-monitoring-system/
 ├── assets/
-│   ├── photos/                        # 纯硬件实物与调试照片（已过滤含人像照片）
+│   ├── components/                    # v2.2 7 组核心硬件模块实拍特写
+│   ├── photos/                        # 纯硬件整机与联调照片（已过滤含人像照片）
 │   ├── proteus-schematic-v2.png       # Proteus 8 最新闭环仿真原理图高清大图
 │   ├── gemini-neon-avatar.jpg         # 共同创作者 Gemini 4 Neon 头像
 │   └── gemini-hydragon-avatar.jpg     # 协同创作者 Gemini 4 Hydragon 头像
@@ -87,16 +100,18 @@ c51-temperature-monitoring-system/
 │   ├── datasheets/                    # DS18B20、L298N、LCD1602、51最小系统 PDF 手册
 │   ├── lcd1602-ref/                   # 1602 液晶参考驱动与字符编码手册
 │   ├── report/                        # 公开脱敏完整版技术报告（.docx + .pdf）
+│   ├── tutorials/                     # v2.1 初学者逐模块代码与元器件时序讲义
 │   └── BOM_器材表.xlsx                # 工程元器件 BOM 清单
 ├── firmware/
 │   ├── complete/                      # v2.0 最终 4 位 LCD 稳固版（object.c + Keil 工程 + object.hex）
-│   └── modular/                       # v1.8 16 文件分模块版源码
+│   └── modular/                       # v2.1 16 文件 4 位 LCD 分模块版源码
 ├── hardware/
-│   ├── lceda-total/                   # 嘉立创 EDA 专业版总图、双层 PCB、PDF 与 3D 图
-│   └── lceda-modular/                 # 嘉立创 EDA 专业版七模块分图（含 PNG/SVG）
+│   ├── lceda-total/                   # 嘉立创 EDA 专业版总图、双层 PCB、PDF 与 3D 图（v2.2 更新）
+│   └── lceda-modular/                 # 嘉立创 EDA 专业版七模块分图（v2.2 更新）
 ├── history/
 │   ├── v1.0-basic/                    # 原始基础报警版归档（commit d4a0d79）
-│   └── v1.5-proteus-legacy/           # 过渡阶段 Proteus 旧版仿真草图
+│   ├── v1.5-proteus-legacy/           # 过渡阶段 Proteus 旧版仿真草图
+│   └── v1.8-modular-8bit/             # v1.8 8 位 LCD 16 文件分模块版归档
 ├── simulation/
 │   └── proteus/                       # 最新 Proteus 8 闭环调速仿真工程
 ├── private/                           # 私有归档子模块（仅授权账号通过 --recurse-submodules 访问）
