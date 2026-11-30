@@ -4,13 +4,13 @@
 
 ## 项目简介
 
-本项目是一套围绕 **STC89C52RC / AT89C51（11.0592 MHz）** 打造的**智能闭环温度监测与 PWM 风冷调速控制系统**，历经 **`v1.0` 基础报警版 → `v1.5/v1.8` 模块化闭环扩展版 → `v2.0` 4 位 LCD 极简稳固工程版 → `v2.1` 分模块对齐与教程版 → `v2.2` 嘉立创 EDA 修订与元器件实物建档版** 的完整迭代（详见 [CHANGELOG.md](./CHANGELOG.md)）。
+本项目是一套围绕 **STC89C52RC / AT89C51（11.0592 MHz）** 打造的**智能闭环温度监测与 PWM 风冷调速控制系统**，历经 **`v1.0` 基础报警版 → `v1.5/v1.8` 模块化闭环扩展版 → `v2.0` 4 位 LCD 极简稳固工程版 → `v2.1` 分模块对齐与教程版 → `v2.2` 嘉立创 EDA 修订与元器件实物建档版 → `v2.3` 黑白打印精简最终版2技术报告与包归档** 的完整迭代（详见 [CHANGELOG.md](./CHANGELOG.md)）。
 
 系统集成了 **DS18B20 单总线数字测温（Dallas CRC-8 校验 + 5 点滑动中位值平均滤波）**、**4 位精简总线 LCD1602 三页无闪烁菜单**、**4 路独立按键（短按/长按/连发）**、**四色温区 LED 与分级蜂鸣器报警**，以及由**独立电源模块供电共地的 L298N 双全桥直流风扇 100 Hz/100 级软件 PWM 调速**。所有里程碑版本均已打包发布至 **[GitHub Releases（发行成果）](https://github.com/OriginJinMu/c51-temperature-monitoring-system/releases)**，可直接下载整包源码、HEX 固件、EDA 工程与教学文档。
 
 ---
 
-## 版本演进与对比（v1.0 → v2.2）
+## 版本演进与对比（v1.0 → v2.3）
 
 | 版本标签 | 时间 | 定位说明 | LCD1602 接口 | 电机驱动与新增成果 | 源码/图纸位置 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -20,7 +20,8 @@
 | **`v2.0-hardware-and-firmware`** | 2026-11-27 | 极简稳固工程定型 | **4 位总线（`P3.2~P3.5`，`RW=GND`）** | 释放 `P2.5` 作 L298N `ENA`，独立电源共地 + 嘉立创 EDA | [`firmware/complete/`](./firmware/complete/) & [`hardware/`](./hardware/) |
 | **`v2.0-final`** | 2026-11-28 | 公开脱敏技术报告 | 同 `v2.0` | 新增 GB/T 7713 公开脱敏完整技术报告（PDF/DOCX） | [`docs/report/`](./docs/report/) |
 | **`v2.1-modular-4bit-and-tutorials`** | 2026-11-28 | 分块代码同步与教程 | **4 位总线（全模块同步 v2.0）** | 16 文件分块源码升级至 4 位 LCD + 两份逐模块教学讲义 | [`firmware/modular/`](./firmware/modular/) & [`docs/tutorials/`](./docs/tutorials/) |
-| **`v2.2-eda-and-components-update`** | **2026-11-30** | **当前最新版** | 同 `v2.0 / v2.1` | 嘉立创 EDA 总图/分图修订 + 7 组实物模块特写照片建档 | [`hardware/`](./hardware/) & [`assets/components/`](./assets/components/) |
+| **`v2.2-eda-and-components-update`** | 2026-11-30 | EDA 与实物模块建档 | 同 `v2.0 / v2.1` | 嘉立创 EDA 总图/分图修订 + 7 组实物模块特写照片建档 | [`hardware/`](./hardware/) & [`assets/components/`](./assets/components/) |
+| **`v2.3-bw-print-final2`** | **2026-11-30** | **当前最新版** | 同 `v2.0 ~ v2.2` | 新增黑白打印精简最终版2公开报告（含无灰底引脚接口图）、同步私有归档子模块与 npm 包打包元数据 | [`docs/report/`](./docs/report/) & [`package.json`](./package.json) |
 
 ---
 
@@ -75,10 +76,13 @@
 
 ## 技术报告、教学讲义与发行成果下载
 
-* **发行成果一键下载**：前往 **[GitHub Releases 页面](https://github.com/OriginJinMu/c51-temperature-monitoring-system/releases)** 可按历史版本（`v1.0-basic` → `v2.2-eda-and-components-update`）直接下载完整压缩包与 HEX 固件。
+* **发行成果一键下载**：前往 **[GitHub Releases 页面](https://github.com/OriginJinMu/c51-temperature-monitoring-system/releases)** 可按历史版本（`v1.0-basic` → `v2.3-bw-print-final2`）直接下载完整压缩包与 HEX 固件。
 * **完整技术报告（公开脱敏版）**：
   * PDF 在线阅读：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.pdf)
   * Word 源文件：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_技术报告（公开脱敏版）.docx)
+* **黑白打印精简最终版2（公开脱敏版，v2.3 新增）**：
+  * PDF 在线阅读：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_黑白打印精简版_最终版2（公开脱敏版）.pdf`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_黑白打印精简版_最终版2（公开脱敏版）.pdf)
+  * Word 源文件：[`docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_黑白打印精简版_最终版2（公开脱敏版）.docx`](./docs/report/基于51单片机的智能闭环温度监测与PWM调速控制系统_黑白打印精简版_最终版2（公开脱敏版）.docx)
 * **分步教学讲义（v2.1 新增）**：
   * [`docs/tutorials/温度检测系统_代码逐模块讲解（初学者版）.docx`](./docs/tutorials/温度检测系统_代码逐模块讲解（初学者版）.docx)
   * [`docs/tutorials/温度检测系统_元器件与接口时序讲解.docx`](./docs/tutorials/温度检测系统_元器件与接口时序讲解.docx)

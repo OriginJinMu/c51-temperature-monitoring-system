@@ -1,0 +1,25 @@
+{
+  "name": "@originjinmu/c51-temperature-monitoring-system",
+  "version": "2.3.0",
+  "description": "C51 (STC89C52RC) closed-loop DS18B20 temperature monitoring & L298N PWM fan speed control system",
+  "license": "MIT",
+  "author": "OriginJinMu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OriginJinMu/c51-temperature-monitoring-system.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "firmware/",
+    "hardware/",
+    "simulation/",
+    "docs/report/",
+    "docs/tutorials/",
+    "docs/BOM_器材表.xlsx"
+  ]
+}
