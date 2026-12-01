@@ -1,7 +1,7 @@
 {
   "name": "@originjinmu/c51-temperature-monitoring-system",
-  "version": "2.3.0",
-  "description": "C51 (STC89C52RC) closed-loop DS18B20 temperature monitoring & L298N PWM fan speed control system",
+  "version": "3.0.0",
+  "description": "C51 (STC89C52RC) closed-loop DS18B20 temperature monitoring & L298N PWM fan speed control system (v3.0 defense-passed complete edition)",
   "license": "MIT",
   "author": "OriginJinMu",
   "repository": {

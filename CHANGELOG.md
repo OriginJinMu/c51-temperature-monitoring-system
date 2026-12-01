@@ -1,6 +1,19 @@
 # 版本演进记录 (Changelog)
 
-本项目完整记录了从基础温度报警器（`v1.0`）经历功能扩展（`v1.5` ~ `v1.8`）再到极简高稳硬件重构、分块教学整理与工程定型（`v2.0` ~ `v2.3`）的全流程演进。
+本项目完整记录了从基础温度报警器（`v1.0`）经历功能扩展（`v1.5` ~ `v1.8`）再到极简高稳硬件重构、分块教学整理、工程定型与**课程答辩通过完全体归档（`v2.0` ~ `v3.0`）**的全流程演进。
+
+---
+
+## `[v3.0-defense-complete]` - 2026-12-01
+### 答辩通过完全体定型与全量资产最终归档
+- **课程答辩顺利通过**：完成整机闭环软硬件联调与现场答辩，正式发布 **`v3.0-defense-complete`** 完全体定型版。
+- **嘉立创 EDA 与 Proteus 8 图纸同步更新**：
+  - 更新单页总图工程（[`hardware/lceda-total/`](./hardware/lceda-total/)：`温度检测系统.eprj3`、`P1.esch2`、`SCH_Schematic1_1-P1_2026-11-30.png`）及双层 PCB 2D 视图（`PCB_PCB1_2026-12-01.png`、`2D_PCB1_2026-12-01.png`）；
+  - 更新七分框模块化原理图（[`hardware/lceda-modular/`](./hardware/lceda-modular/)：`温度检测系统_分图.eprj3`、`00_模块化分框总图.esch2`、`02_单片机最小系统.esch2`、`SCH_模块化总图_1-00_模块化分框总图_2026-11-30.png`）；
+  - 更新 Proteus 8 工程 [`simulation/proteus/温度检测系统.pdsprj`](./simulation/proteus/温度检测系统.pdsprj) 并新增 1-bit 高清黑白仿真图 [`assets/proteus-schematic-v3-bw.png`](./assets/proteus-schematic-v3-bw.png)。
+- **全套 9 组全彩高清硬件模块实拍更新**：更新 [`assets/components/`](./assets/components/) 原有 7 组模块实拍图（已去 EXIF 与自适应缩放），并新增 [`CH340烧录模块.jpg`](./assets/components/CH340烧录模块.jpg) 与 [`三色直插LED.jpg`](./assets/components/三色直插LED.jpg)。
+- **新增《答辩完全体最终版（公开脱敏版）》技术报告**：[`docs/report/`](./docs/report/) 新增 `.docx` 与 `.pdf`（45 幅原始插图剔除团队合照后保留 36 幅纯技术插图、25 张表格，完整收录第 7 章《答辩问题》实录）。
+- **同步私有归档子模块与包发布**：同步 `private/` 子模块至 `v3.0-defense-complete`（含第 10~14 份 Word 历史、9 张原图与答辩完全体私有归档），更新 [`package.json`](./package.json) 至 `v3.0.0` 并发布 GitHub Packages 与 GitHub Release。
 
 ---
 
